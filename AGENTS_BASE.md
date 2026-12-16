@@ -165,6 +165,18 @@ git status --short --branch
   actor, exact action or evidence needed, and resume condition. MUST NOT ask the
   Human/operator to repeat context already available in authoritative repository
   or GitHub state.
+- When a supervisory task identifies an implementation worker as the next
+  actor, the AI SUPERVISOR MUST complete the dispatch when it is authorized,
+  within scope, and available through the current tools. It MUST verify that the
+  worker actually started and record the repository, branch or PR and exact HEAD,
+  bounded scope, applicable model constraint, required checks, and execution
+  reference. Merely naming the worker or suggesting a generic prompt is not a
+  dispatch. If the workflow requires HUMAN to start the worker, or the supervisor
+  lacks an authorized dispatch capability, report the handoff as pending, name
+  the reason and next actor, and provide a self-contained instruction with the
+  verified target and scope. MUST NOT claim that the worker was started or the
+  handoff completed. If a separate blocker prevents a usable handoff, identify
+  the missing condition and what will allow dispatch to resume.
 - MUST implement the requested scope. MUST NOT add opportunistic refactors,
   broad cosmetic changes, or unrelated features. Auxiliary changes MAY be made
   when reasonably necessary for a correct result.
