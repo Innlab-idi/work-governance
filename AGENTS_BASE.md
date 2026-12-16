@@ -88,6 +88,14 @@ git status --short --branch
   material choices require human escalation. Review MAY verify existing authority
   or identify a gap; neither review nor implementation capability creates or
   enlarges human-owned authority.
+- MUST preserve any model explicitly selected by the Human/operator for the
+  current interaction, including in Codex Cloud and delegated workers. MUST NOT
+  switch, route, or substitute to another model during that interaction without
+  explicit Human/operator authorization. A recommendation MAY describe a model
+  for a future interaction, but MUST NOT enact it now. If the selected model is
+  unavailable, stop model-dependent work and report this; MUST NOT silently
+  substitute. When no model was selected for the interaction, use the lowest
+  available model that is suitable for the task.
 - MUST NOT commit credentials, tokens, passwords, keys, secrets, or operational
   or sensitive data that should not be stored in the repository.
 - A multi-step shell procedure for a human operator MUST fail closed when later
@@ -145,6 +153,16 @@ git status --short --branch
   required base state, not the local branch name. The provisioned checkout MAY
   be used when the working tree is understood and available evidence does not
   contradict that state identity; otherwise, stop and report the blockage.
+- Before dispatching work to a managed or remote execution environment,
+  MUST verify that the intended repository and task state (branch, PR, or
+  commit) are identified and that the environment has the capabilities required
+  for the bounded task. Check capabilities from available evidence; MUST NOT
+  infer them from the product name. If a capability is unavailable, continue
+  independent authorized steps through an already available actor or tool when
+  that safely completes them; otherwise report the missing capability, next
+  actor, exact action or evidence needed, and resume condition. MUST NOT ask the
+  Human/operator to repeat context already available in authoritative repository
+  or GitHub state.
 - MUST implement the requested scope. MUST NOT add opportunistic refactors,
   broad cosmetic changes, or unrelated features. Auxiliary changes MAY be made
   when reasonably necessary for a correct result.
