@@ -94,7 +94,9 @@ git status --short --branch
   explicit Human/operator authorization. A recommendation MAY describe a model
   for a future interaction, but MUST NOT enact it now. If the selected model is
   unavailable, stop model-dependent work and report this; MUST NOT silently
-  substitute. When no model was selected for the interaction, use the lowest
+  substitute. If the runtime reports an unexpected model change, stop and
+  report it; MUST NOT continue on the substitute without authorization. When no
+  model was selected for the interaction, use the lowest
   available model that is suitable for the task.
 - MUST NOT commit credentials, tokens, passwords, keys, secrets, or operational
   or sensitive data that should not be stored in the repository.
