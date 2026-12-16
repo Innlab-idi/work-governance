@@ -166,7 +166,17 @@ git status --short --branch
   Human/operator to repeat context already available in authoritative repository
   or GitHub state.
 - When a supervisory task identifies an implementation worker as the next
-  actor, the AI SUPERVISOR MUST complete the dispatch when it is authorized,
+  actor, the AI SUPERVISOR MUST first verify that the repository is ready for
+  resumption using authoritative current state: read the applicable project
+  instructions and queue/checkpoint, confirm the task is eligible and bounded,
+  identify the exact continuation branch or PR and HEAD, and verify required
+  prerequisites and authority. For managed execution, also verify the worker's
+  required checkout and capabilities from available evidence; any environment
+  condition that cannot yet be observed MUST be made an explicit worker startup
+  check before mutation. MUST NOT dispatch against stale or contradictory state.
+  Reconcile a discrepancy only within existing authority, then verify again;
+  otherwise report the specific blocker and next actor.
+  The AI SUPERVISOR MUST complete the dispatch when it is authorized,
   within scope, and available through the current tools. It MUST verify that the
   worker actually started and record the repository, branch or PR and exact HEAD,
   bounded scope, applicable model constraint, required checks, and execution
