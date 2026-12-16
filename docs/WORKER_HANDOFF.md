@@ -106,6 +106,31 @@ handoff is a prioritization aid only: it never authorizes execution, approval,
 or merge, and it never replaces verification of commits, tests, PR state,
 reviews, or repository policy.
 
+For GitHub-mediated continuation, before concluding `NO_OP` or `BLOCKED`, the
+supervisor MUST inspect the applicable PR review submissions and review
+comments as well as conversation comments, then inspect the associated task
+record and its recorded decisions when identifiable. It MUST record which
+sources were checked. If a source or the association cannot be retrieved or
+identified, record that exact limitation and do not treat unavailable evidence
+as proof that no authorized work exists. Conversely, an inspected task with no
+eligible authorized action is distinct from an unavailable task record.
+
+When handing work back, record the verified repository, branch or PR, exact
+HEAD, bounded permitted next action, prohibited actions, remaining attempt or
+retry budget when one applies, and the evidence that will allow work to resume.
+Use the existing durable task or PR record accessible to the next actor. State
+the source references checked and any exact blocker. The handback records
+workflow state only; it does not grant authority, change HUMAN invocation, or
+increase a retry limit. Do not introduce a separate queue or handoff service.
+
+A blocked dependent operation does not prohibit safe, independent, authorized
+offline correction. A draft or failed experimental run alone does not establish
+that correction is blocked. The supervisor MUST identify which operation is
+blocked, continue independent in-scope rework when safe, and preserve the
+existing authority and attempt limits. A correction that depends on unavailable
+evidence or requires a new material decision remains blocked until its stated
+resume condition is met.
+
 If the registry issue, comments, or GitHub access is unavailable, the supervisor
 MAY continue the normal review. It MUST state that the handoff was unavailable
 or could not be resolved, and it must not infer a result from missing data.
