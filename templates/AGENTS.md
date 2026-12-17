@@ -93,6 +93,48 @@ contract. `work-governance` remains its canonical source.
   an uncertain mutation. When observation establishes what happened and one safe
   continuation within existing authority, continue from that state; an
   operational stop alone MUST NOT trigger duplicate human authorization.
+- MUST preserve any model explicitly selected by the Human/operator for the
+  current interaction, including in Codex Cloud and delegated workers. MUST NOT
+  switch, route, or substitute to another model during that interaction without
+  explicit Human/operator authorization. A recommendation MAY describe a model
+  for a future interaction, but MUST NOT enact it now. If the selected model is
+  unavailable, stop model-dependent work and report this; MUST NOT silently
+  substitute. If the runtime reports an unexpected model change, stop and
+  report it; MUST NOT continue on the substitute without authorization. When no
+  model was selected for the interaction, use the lowest
+  available model that is suitable for the task.
+- Before dispatching work to a managed or remote execution environment,
+  MUST verify that the intended repository and task state (branch, PR, or
+  commit) are identified and that the environment has the capabilities required
+  for the bounded task. Check capabilities from available evidence; MUST NOT
+  infer them from the product name. If a capability is unavailable, continue
+  independent authorized steps through an already available actor or tool when
+  that safely completes them; otherwise report the missing capability, next
+  actor, exact action or evidence needed, and resume condition. MUST NOT ask the
+  Human/operator to repeat context already available in authoritative repository
+  or GitHub state.
+- When a supervisory task identifies an implementation worker as the next
+  actor, the AI SUPERVISOR MUST first verify that the repository is ready for
+  resumption using authoritative current state: read the applicable project
+  instructions and queue/checkpoint, confirm the task is eligible and bounded,
+  identify the exact continuation branch or PR and HEAD, and verify required
+  prerequisites and authority. For managed execution, also verify the worker's
+  required checkout and capabilities from available evidence; any environment
+  condition that cannot yet be observed MUST be made an explicit worker startup
+  check before mutation. MUST NOT dispatch against stale or contradictory state.
+  Reconcile a discrepancy only within existing authority, then verify again;
+  otherwise report the specific blocker and next actor.
+  The AI SUPERVISOR MUST complete the dispatch when it is authorized,
+  within scope, and available through the current tools. It MUST verify that the
+  worker actually started and record the repository, branch or PR and exact HEAD,
+  bounded scope, applicable model constraint, required checks, and execution
+  reference. Merely naming the worker or suggesting a generic prompt is not a
+  dispatch. If the workflow requires HUMAN to start the worker, or the supervisor
+  lacks an authorized dispatch capability, report the handoff as pending, name
+  the reason and next actor, and provide a self-contained instruction with the
+  verified target and scope. MUST NOT claim that the worker was started or the
+  handoff completed. If a separate blocker prevents a usable handoff, identify
+  the missing condition and what will allow dispatch to resume.
 
 Projects may strengthen but MUST NOT weaken this baseline. A task defines the
 objective and scope within applicable rules; it does not override the mandatory

@@ -221,6 +221,22 @@ limitation. The exact bounded GitHub-issue-body format, serialization
 precondition, and failure protocol are normative in
 [`docs/WORKER_HANDOFF.md`](WORKER_HANDOFF.md).
 
+For GitHub-mediated continuation, context recovery includes applicable PR
+reviews and review comments, conversation comments, and the associated task
+record and decisions when identifiable. Before a `NO_OP` or `BLOCKED` outcome,
+the supervisor records sources checked and any exact source or association that
+could not be retrieved. Missing evidence is not evidence that no authorized work
+exists. A durable handback identifies the exact repository and branch or PR
+HEAD, permitted next action, prohibited actions, remaining applicable budget,
+and resume gate in an existing record the next actor can access. These records
+do not grant new execution authority or alter HUMAN invocation.
+
+When a dependent operation is blocked, safe independent, authorized offline
+correction may continue within scope and existing attempt limits. A draft or
+failed experimental run alone does not prohibit correction. Record the blocked
+operation and the evidence or condition needed to resume it; do not imply that
+an unresolved dependency has been satisfied.
+
 ### Optional human-triggered GitHub collaboration
 
 A consumer repository MAY explicitly opt into a manual, GitHub-mediated
