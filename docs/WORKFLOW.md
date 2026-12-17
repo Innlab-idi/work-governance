@@ -367,6 +367,71 @@ are separate concerns. A network or provider failure is an environment
 limitation until independent evidence shows otherwise; it does not by itself
 invalidate a method or implementation.
 
+### Reusing included-usage evidence for zero-extra-charge work
+
+When a HUMAN-authorized remote execution is subject to a zero-extra-charge
+constraint, quota evidence applies to the billing account and billing period,
+not an individual repository. Reuse the latest authoritative account-level
+evidence only if all subsequent consumption can be bounded conservatively.
+An inaccessible billing source does not establish zero usage, and a quota
+reported for one repository does not establish account-wide availability.
+
+Keep one access-controlled, inspectable account-wide monthly record outside
+this public governance repository. It identifies the period, evidence time and
+source, included limits and consumed usage by relevant meter, effective
+overage-blocking protection, rates and runner rounding, later known runs
+(including failures, cancellations, retries, and work from other repositories),
+outstanding reservations, and uncertainty. Store actual consumption, estimates,
+and reservations distinctly. The public contract contains no account-specific
+record or billing evidence. Do not claim operational adoption until the private
+record's location, owner, access controls, and update serialization have been
+verified; defining this policy does not create that record.
+
+After the task and exact execution head are authorized, bound the proposed round
+across every job, runner type, time limit and rounding rule, and relevant
+metered resource, including storage when applicable. Reserve the bound exactly
+once before dispatch. Serialize updates or use an independently authorized
+atomic mechanism; a stale record cannot support a new reservation. Reconcile
+once when authoritative run/job evidence arrives. Keep an unknown outcome's
+reservation until it is reconciled. A refreshed baseline replaces the usage it
+covers without counting later runs twice. A billing-period change requires
+current evidence and reconciliation; it does not by itself reset accounting.
+
+Refresh account-level evidence before dispatch when the baseline plus accounted
+usage, outstanding reservations and proposed reservation reaches or exceeds 80%
+of any relevant included allowance. Also refresh for a new billing period, plan,
+rate or spending-protection change, untracked usage, incompatible meter/period,
+unknown bound, or inconsistent record. If refreshed evidence is still at or
+above 80%, compare the bound against actual remaining eligible allowance and
+verify the no-extra-charge protection independently. If any relevant allowance
+cannot safely cover the bound, defer. Refreshing evidence is not execution
+approval; economic clearance does not authorize a task, round, retry or launch.
+Preserve exact-head authorization, deduplication, synthetic-only checks,
+execution and retry budgets, HUMAN invocation, model constraints, and
+independent review. Never bypass billing controls, change credentials, scopes,
+billing or spending protection, or enable paid capacity. Do not treat a budget
+setting as proof that charges are prevented without evidence. If safe reuse
+cannot be established, obtain updated HUMAN-provided account-level evidence or
+an authoritative equivalent; do not repeatedly query an inaccessible source
+without a new capability.
+
+The following synthetic cases show the intended accounting decisions; they are
+examples only and grant no execution authorization:
+
+| Synthetic case | Required handling |
+| --- | --- |
+| Account-wide usage plus a proposed reservation is below 80%, evidence is current, and no refresh trigger exists. | Retain the evidence; still verify task authority, all meters, and the spending protection before dispatch. |
+| The proposed reservation brings any relevant meter to exactly 80% or above. | Refresh authoritative account-level evidence before dispatch. |
+| Another repository ran jobs since the evidence snapshot. | Include those runs in the same account-wide period record; repository boundaries do not partition quota. |
+| Two workers might reserve concurrently, or one run's outcome is unknown. | Serialize reservations; do not reuse stale state. Retain the unknown run's conservative reservation until reconciled. |
+| The billing period changed, or evidence is expired, contradictory, or from an incompatible meter. | Refresh and reconcile; do not reset counters or infer availability from missing evidence. |
+| Refreshed allowance cannot cover the full bound, including a separate storage meter. | Defer the run until the bound is safely covered; do not omit an applicable meter. |
+| A billing refresh covers usage already entered in the record. | Replace only the covered baseline and preserve later events, avoiding duplicate accounting. |
+
+If the billing source or record cannot establish a conservative bound, stop the
+dependent dispatch and state the missing evidence and resume condition. Safe,
+independent documentation or offline work may continue under its own authority.
+
 ### Reuse the existing workspace
 
 Use the existing checkout and directory layout by default, switching branches

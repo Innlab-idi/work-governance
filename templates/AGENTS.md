@@ -145,6 +145,44 @@ contract. `work-governance` remains its canonical source.
   continue safe, authorized corrections that do not depend on the blocked
   operation. This check does not authorize the worker to approve its own work
   or alter a serialized handoff registry outside its publication protocol.
+- For remote work subject to a zero-extra-charge constraint, MUST assess
+  included usage at the billing-account and billing-period level. MAY reuse the
+  latest authoritative account-level evidence only when subsequent consumption
+  can be conservatively bounded across relevant meters and runs. MUST NOT treat
+  an inaccessible billing source as zero usage or assume quota belongs to one
+  repository. Maintain one access-controlled, inspectable account-wide monthly
+  record of the period, evidence timestamp and source, included limits and
+  consumption by meter, effective overage protection, applicable rates and
+  rounding, every subsequent known run (including failures, cancellations,
+  retries, and runs in other repositories), outstanding reservations, and
+  uncertainty. Keep account-specific records and evidence outside this public
+  governance repository.
+- Before each already-authorized metered execution, MUST bound all jobs, runner
+  types, time limits, rounding, and other relevant resources, including storage
+  where applicable, and reserve that bound exactly once against the account-wide
+  record. MUST serialize updates or use an independently authorized atomic
+  mechanism; MUST NOT reserve against stale state. Reconcile each run once from
+  authoritative evidence; unknown outcomes retain their conservative reservation.
+  A refreshed baseline replaces only the usage it covers, without double-counting
+  later runs. Keep actual usage, estimates, and reservations distinguishable.
+- MUST refresh authoritative account-level evidence before dispatch when the
+  included-usage baseline plus accounted usage, outstanding reservations, and
+  proposed reservation reaches 80% of a relevant included allowance. MUST also
+  refresh at a new billing period, a change to plan, rates or spending protection,
+  evidence of untracked usage, an incompatible period or meter, an unknown bound,
+  or inconsistent records. If refreshed evidence remains at or above 80%, MUST
+  check the proposed bound against actual remaining eligible allowance and
+  independently verify zero-overage protection; refresh is not approval. MUST
+  defer if any relevant allowance cannot safely cover the bound. MUST NOT reset
+  counters solely because a billing period changed. Economic clearance MUST NOT
+  authorize a task, round, retry, or launch; all existing task authorization,
+  exact-HEAD, deduplication, synthetic-only, budget, HUMAN-invocation, model, and
+  independent-review requirements remain in force. MUST NOT bypass billing
+  controls, change credentials, scopes, billing or spending protection, or enable
+  paid capacity; MUST NOT assume a budget setting prevents charges without
+  evidence. If safe reuse cannot be established, obtain updated HUMAN-provided
+  account-level evidence or an authoritative equivalent; MUST NOT repeatedly
+  query an inaccessible source absent a new capability.
 
 Projects may strengthen but MUST NOT weaken this baseline. A task defines the
 objective and scope within applicable rules; it does not override the mandatory
