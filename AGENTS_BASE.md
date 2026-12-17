@@ -187,6 +187,16 @@ git status --short --branch
   verified target and scope. MUST NOT claim that the worker was started or the
   handoff completed. If a separate blocker prevents a usable handoff, identify
   the missing condition and what will allow dispatch to resume.
+- Before reporting `NO_OP` or `BLOCKED` for identifiable in-progress GitHub work,
+  a CODEX WORKER MUST inspect the applicable PR review submissions, inline
+  review threads and comments, conversation comments, associated issue or task,
+  and recorded decisions. It MUST record the sources inspected and any source
+  it could not access. Missing or unavailable evidence MUST NOT be treated as
+  proof that no authorized work exists. The worker MUST identify the exact
+  blocked operation and any independently executable in-scope work, and MAY
+  continue safe, authorized corrections that do not depend on the blocked
+  operation. This check does not authorize the worker to approve its own work
+  or alter a serialized handoff registry outside its publication protocol.
 - MUST implement the requested scope. MUST NOT add opportunistic refactors,
   broad cosmetic changes, or unrelated features. Auxiliary changes MAY be made
   when reasonably necessary for a correct result.
