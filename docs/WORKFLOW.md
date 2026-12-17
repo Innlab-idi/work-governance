@@ -237,6 +237,16 @@ failed experimental run alone does not prohibit correction. Record the blocked
 operation and the evidence or condition needed to resume it; do not imply that
 an unresolved dependency has been satisfied.
 
+The CODEX WORKER performs a corresponding eligibility check before selecting
+or publishing its result: inspect applicable PR reviews and inline threads,
+conversation comments, the associated task and recorded decisions; record
+checked and inaccessible sources; and identify the specific blocked operation
+and independent in-scope work. This check does not replace the supervisor's
+independent review, allow self-approval, or permit bypassing the serialized
+worker handoff registry protocol. The worker may make safe authorized static or
+offline corrections while a dependent operation remains blocked, subject to
+the existing scope and budgets.
+
 ### Optional human-triggered GitHub collaboration
 
 A consumer repository MAY explicitly opt into a manual, GitHub-mediated

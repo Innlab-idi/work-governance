@@ -98,6 +98,24 @@ store. Its tests use synthetic stores only; they demonstrate protocol handling,
 not effective GitHub API behavior. It intentionally has no GitHub client or
 scheduler: this checkpoint adds neither automation nor external services.
 
+## Worker eligibility before publication
+
+Before deciding to report `NO_OP` or `BLOCKED` for identifiable in-progress
+GitHub work, the CODEX WORKER MUST inspect the applicable PR review submissions,
+inline review threads and comments, conversation comments, associated issue or
+task, and recorded decisions. It MUST record which sources it inspected and
+which were inaccessible or could not be identified. Unavailable evidence is
+not proof that no authorized work exists. The worker records the exact blocked
+operation and any independently executable, in-scope work; it MAY continue safe
+authorized corrections that do not depend on the blocked operation.
+
+This worker eligibility check occurs before status selection and registry
+publication. It does not replace the AI SUPERVISOR's independent repository,
+PR, review, and policy checks or authorize the worker to approve its own
+changes. Registry updates remain subject to the single-publisher serialization
+and read/write/read protocol above; the worker MUST NOT modify the central
+registry outside that protocol.
+
 ## Supervisor protocol
 
 An AI SUPERVISOR MUST consult and parse the issue body first, and then verify
