@@ -145,6 +145,15 @@ contract. `work-governance` remains its canonical source.
   continue safe, authorized corrections that do not depend on the blocked
   operation. This check does not authorize the worker to approve its own work
   or alter a serialized handoff registry outside its publication protocol.
+- Before submitting a formal pull-request review decision, MUST compare the
+  authenticated GitHub login with the PR author's login. When they match, MUST
+  NOT attempt formal `APPROVE` or `REQUEST_CHANGES`; MUST record the technical
+  result and any required corrections in a `COMMENTED` review or PR conversation
+  comment, anchored to the exact HEAD where possible. That comment records a
+  role-based technical review only; it MUST NOT be represented as formal GitHub
+  approval or as satisfying branch protection that requires approval from
+  another account. When the logins differ, follow the established review process
+  and policy without adding account requirements or broadening authority.
 - For remote work subject to a zero-extra-charge constraint, MUST assess
   included usage at the billing-account and billing-period level. MAY reuse the
   latest authoritative account-level evidence only when subsequent consumption

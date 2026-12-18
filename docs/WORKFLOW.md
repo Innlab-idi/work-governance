@@ -299,6 +299,15 @@ This optional workflow cannot weaken the mandatory baseline or override
 stricter repository-specific roles, containment, publication, or finalization
 constraints. Projects that do not opt in are unchanged.
 
+Before submitting a formal PR review decision, compare the authenticated GitHub
+login with the PR author's login. If they match, do not attempt formal
+`APPROVE` or `REQUEST_CHANGES`; record the technical result and any corrections
+in a `COMMENTED` review or PR conversation comment, tied to the exact HEAD when
+possible. This records the role-based technical review but is not formal GitHub
+approval and does not satisfy branch protection that requires approval from a
+different account. When the logins differ, retain the established review
+process and policy.
+
 ## 5. Task and pull-request boundaries
 
 A PR should normally contain one coherent principal technical, architectural,
