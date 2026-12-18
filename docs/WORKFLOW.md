@@ -316,9 +316,12 @@ continue the authorized local worker and route exact-HEAD reviews to
 independent reviewers without a new human action at every transition.
 Material decisions remain HUMAN. Before dispatch reconcile the checkpoint,
 authority, repository, checkout, branch, PR where applicable and exact HEAD
-with the durable state. Verify that the selected host, model and operating
-profile can be honored and assess available capacity under the applicable
-quota policy. Low model cost is not proof of available capacity. Do not
+with the durable state. Before starting or continuing, positively verify the
+actual Desktop host identity, supported launch route, and effective model and
+operating profile against the opt-in. A mere tool capability or unspecified
+profile is not evidence; if any setting cannot be verified, stop. Assess
+available capacity under the applicable quota policy. Low model cost is not
+proof of available capacity. Do not
 change model or speed, fall back to Cloud, or test a missing capability by
 starting an unapproved session.
 

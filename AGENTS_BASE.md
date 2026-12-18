@@ -265,14 +265,17 @@ git status --short --branch
 ## Optional human-triggered Desktop dispatch
 
 - Direct human invocation remains the default. A consumer MAY opt in through
-  reviewed project-owned normative instructions identifying the delegate,
-  authorized Codex Desktop host and launch route, model/profile and limits.
+  independently reviewed project-owned normative instructions identifying the
+  delegate, authorized Codex Desktop host and launch route, model/profile,
+  and attempt limits.
   A human-triggered coordination session and verified task authority are
   required. This delegates dispatch only; it creates no material, merge, CI,
   production or unattended execution authority and overrides no stricter rule.
 - Before dispatch, verify exact scope, repository, checkout, branch and HEAD
-  (and PR if applicable), effective launch settings, applicable quota, and
-  absence of overlapping work. Permit at most one active worker per checkpoint
+  (and PR if applicable), applicable quota, and absence of overlapping work.
+  Before starting or continuing, positively verify the actual Desktop host,
+  launch route, and effective model/profile against the opt-in. If any cannot
+  be verified, stop. Permit at most one active worker per checkpoint
   and three concurrent independent reviews per coordinator, or a stricter
   local limit. Do not mix authorship and review.
 - Use only the authorized Desktop host and model/profile. Do not change model
