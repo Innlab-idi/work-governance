@@ -274,6 +274,29 @@ never grants authority to execute, approve, or merge. An unavailable handoff
 does not block normal supervisor verification, but the limitation must be
 stated. The adopted source's `docs/WORKER_HANDOFF.md` defines the complete
 format and protocol.
+
+### Optional human-triggered Desktop dispatch
+
+- Direct human invocation remains the default. A consumer MAY opt in through
+  independently reviewed project-owned normative instructions identifying the
+  delegate, authorized Codex Desktop host and launch route, model/profile,
+  and attempt limits.
+  A human-triggered coordination session and verified task authority are
+  required. This delegates dispatch only; it creates no material, merge, CI,
+  production or unattended execution authority and overrides no stricter rule.
+- Before dispatch, verify exact scope, repository, checkout, branch and HEAD
+  (and PR if applicable), applicable quota, and absence of overlapping work.
+  Before starting or continuing, positively verify the actual Desktop host,
+  launch route, and effective model/profile against the opt-in. If any cannot
+  be verified, stop. Permit at most one active worker per checkpoint
+  and three concurrent independent reviews per coordinator, or a stricter
+  local limit. Do not mix authorship and review.
+- Use only the authorized Desktop host and model/profile. Do not change model
+  or speed, or fall back to Cloud. Record the observed dispatch outcome and
+  execution reference when available. Stop and reconcile failed or uncertain
+  dispatches without retry. A bounded rework for a current review finding is
+  not a retry and remains subject to existing authority and attempt limits.
+  If blocked, record the specific condition, next actor, and resume point.
 <!-- GOVERNANCE:END -->
 
 ## Project-specific instructions
@@ -307,7 +330,9 @@ that identify:
 - which implementation agent may commit, push and open/update PRs;
 - which independent reviewer may review and ordinarily merge authorized PRs;
 - how a short request triggers context recovery rather than creating authority;
-- how in-flight PR and queue state are reconciled before switching modes; and
+- how in-flight PR and queue state are reconciled before switching modes;
+- if explicitly delegating Desktop dispatch, the scope, delegate, approved
+  local launch route, model/profile and limits; and
 - any stricter security, credential, production or automation boundaries.
 Do not opt in automatically, or enable concurrent manual and automated
 mutation of one in-progress task.
