@@ -261,3 +261,23 @@ git status --short --branch
 - Before finishing, MUST review the relevant final diff and follow the
   repository's established PR, review, and merge process. MUST NOT claim a
   commit, push, PR, or merge occurred unless it actually occurred.
+
+## Optional human-triggered Desktop dispatch
+
+- Direct human invocation remains the default. A consumer MAY opt in through
+  reviewed project-owned normative instructions identifying the delegate,
+  authorized Codex Desktop host and launch route, model/profile and limits.
+  A human-triggered coordination session and verified task authority are
+  required. This delegates dispatch only; it creates no material, merge, CI,
+  production or unattended execution authority and overrides no stricter rule.
+- Before dispatch, verify exact scope, repository, checkout, branch and HEAD
+  (and PR if applicable), effective launch settings, applicable quota, and
+  absence of overlapping work. Permit at most one active worker per checkpoint
+  and three concurrent independent reviews per coordinator, or a stricter
+  local limit. Do not mix authorship and review.
+- Use only the authorized Desktop host and model/profile. Do not change model
+  or speed, or fall back to Cloud. Record the observed dispatch outcome and
+  execution reference when available. Stop and reconcile failed or uncertain
+  dispatches without retry. A bounded rework for a current review finding is
+  not a retry and remains subject to existing authority and attempt limits.
+  If blocked, record the specific condition, next actor, and resume point.

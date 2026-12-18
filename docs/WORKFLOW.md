@@ -268,7 +268,8 @@ read those records.
 
 - **Human/operator:** selects priorities and resolves material choices, and
   explicitly authorizes a bounded task or phase when required. The human
-  invokes each implementation or review session; no background wake is implied.
+  invokes each implementation or review session by default. An explicit local
+  opt-in can delegate those starts as described below; no background wake is implied.
 - **Implementation agent:** on invocation, identifies existing in-progress
   work first, or one eligible task within its recorded authority and
   dependencies. It reads the actual repository state, implements and checks
@@ -298,6 +299,47 @@ rules; it is not an automatic transfer of permissions.
 This optional workflow cannot weaken the mandatory baseline or override
 stricter repository-specific roles, containment, publication, or finalization
 constraints. Projects that do not opt in are unchanged.
+
+
+#### Optional delegated Codex Desktop dispatch
+
+This mode is off by default. A consumer adopting this revision MAY opt in
+through independently reviewed project-owned normative instructions that
+identify the coordinator role, permitted Desktop host and supported launch
+route, selected model and operating profile, attempt limits, and any narrower
+exclusions. Adopting the shared revision alone does not grant delegation.
+Revocation, contradictory authority, or a stricter checkpoint rule stops the
+affected delegation. Do not place private machine details in public records.
+
+During a human-triggered coordination session, the delegate MAY start or
+continue the authorized local worker and route exact-HEAD reviews to
+independent reviewers without a new human action at every transition.
+Material decisions remain HUMAN. Before dispatch reconcile the checkpoint,
+authority, repository, checkout, branch, PR where applicable and exact HEAD
+with the durable state. Verify that the selected host, model and operating
+profile can be honored and assess available capacity under the applicable
+quota policy. Low model cost is not proof of available capacity. Do not
+change model or speed, fall back to Cloud, or test a missing capability by
+starting an unapproved session.
+
+Serialize dispatch per checkpoint and prevent overlapping writers on the
+same checkout or branch. Permit at most one active worker per checkpoint and
+three concurrent independent reviews per coordinator, or stricter local
+limits. Deduplicate reviews by repository, PR and substantive HEAD. A
+completed review awaiting a human decision does not occupy a review slot.
+A current independent review can lead to bounded rework within existing
+authority; it does not authorize retries, extra experiments, or another task
+outside the authorized scope.
+
+Record the scope, verified preflight, actual launch outcome and execution
+reference when observed in the applicable durable records or authorized task
+log. A submitted message is not a verified start. Stop and reconcile failed
+or uncertain dispatches without retry. Escalate unresolved material decisions,
+insufficient quota, local action the coordinator cannot perform, and explicit
+policy gates; name the condition, next actor and resume point. CI, benchmarks,
+production operations, merges and other separately gated actions keep their
+own authority. No schedule, unattended start, new credential path, policy
+bypass or runner admission change follows from this mode.
 
 Before submitting a formal PR review decision, compare the authenticated GitHub
 login with the PR author's login. If they match, do not attempt formal
